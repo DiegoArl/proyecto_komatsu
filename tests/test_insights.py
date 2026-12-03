@@ -53,3 +53,70 @@ def test_el_informe_contiene_las_cifras_calculadas(integrada, cfg_modelo):
     texto = redactar_informe(hallazgos, resumen, METRICAS, cfg_modelo, "2025-04")
     assert f"{resumen['lineas']:,}" in texto
     assert all(h["titulo"] in texto for h in hallazgos)
+
+
+# --- Resumen redactado por IA: la verificación, con respuestas simuladas (sin conexión) ---
+import json
+
+from insights import cifras_disponibles, numeros_en_texto, redactar_resumen, verificar_redaccion
+
+CFG_IA = {"modelo": "modelo-de-prueba", "variable_clave": "CLAVE_IA_INEXISTENTE", "temperatura": 0,
+          "tolerancia_cita": 0.01, "max_palabras": 170}
+
+
+def preparar_caso(integrada, cfg_modelo):
+    cfg = {**cfg_modelo, "ia": CFG_IA}
+    hallazgos = calcular_hallazgos(integrada, tipo_cambio(), METRICAS, cfg, "2025-04")
+    resumen = resumen_mes(integrada, "2025-04", cfg)
+    return cfg, hallazgos, resumen, cifras_disponibles(hallazgos, resumen, cfg)
+
+
+def respuesta(cifras, texto, citas):
+    return json.dumps({"resumen": texto, "recomendacion": "Consolidar los pedidos chicos antes de embarcarlos.",
+                       "cifras_citadas": [{"hallazgo": h, "campo": c, "valor": cifras[(h, c)]} for h, c in citas]})
+
+
+def test_numeros_en_texto_lee_miles_decimales_y_porcentajes():
+    assert numeros_en_texto("Son 1,248 líneas, 49 % caras, tc 3.704 en 2025-04") == [
+        (1248.0, 0, False), (49.0, 0, True), (3.704, 3, False)]
+
+
+def test_redaccion_correcta_se_acepta(integrada, cfg_modelo):
+    cfg, hallazgos, resumen, cifras = preparar_caso(integrada, cfg_modelo)
+    texto = f"Se costearon {resumen['lineas']:,} líneas y el {resumen['tasa_caras']:.0%} salió cara."
+    texto = texto.replace("%", " %")
+    crudo = respuesta(cifras, texto, [("mes", "lineas"), ("mes", "tasa_caras")])
+    traza = redactar_resumen(hallazgos, resumen, cfg, generar=lambda prompt: crudo)
+    assert traza["usado_ia"] and traza["cifras_verificadas"] == 2
+    assert traza["resumen"] == texto
+
+
+def test_cifra_inventada_se_rechaza_y_se_usa_la_plantilla(integrada, cfg_modelo):
+    cfg, hallazgos, resumen, cifras = preparar_caso(integrada, cfg_modelo)
+    texto = f"Se costearon {resumen['lineas'] + 7:,} líneas."                 # número que no sale del cálculo
+    crudo = respuesta(cifras, texto, [("mes", "lineas")])
+    traza = redactar_resumen(hallazgos, resumen, cfg, generar=lambda prompt: crudo)
+    assert not traza["usado_ia"]
+    assert any("no corresponde" in p for p in traza["problemas"])
+    assert "salió cara" in traza["resumen"]                                   # texto de la plantilla
+
+
+def test_cifra_atribuida_al_hallazgo_equivocado_se_rechaza(integrada, cfg_modelo):
+    cfg, hallazgos, resumen, cifras = preparar_caso(integrada, cfg_modelo)
+    salida = {"resumen": "x", "recomendacion": "y",
+              "cifras_citadas": [{"hallazgo": "via", "campo": "cifra", "valor": cifras[("tamano_embarque", "cifra")]}]}
+    problemas = verificar_redaccion(salida, cifras)
+    assert problemas and "via.cifra" in problemas[0]
+
+
+def test_respuesta_que_no_es_json_se_rechaza(integrada, cfg_modelo):
+    cfg, hallazgos, resumen, _ = preparar_caso(integrada, cfg_modelo)
+    traza = redactar_resumen(hallazgos, resumen, cfg, generar=lambda prompt: "Aquí tiene su resumen: ...")
+    assert not traza["usado_ia"] and "JSON" in traza["motivo"]
+
+
+def test_sin_clave_se_usa_la_plantilla(integrada, cfg_modelo, monkeypatch):
+    monkeypatch.delenv("CLAVE_IA_INEXISTENTE", raising=False)
+    cfg, hallazgos, resumen, _ = preparar_caso(integrada, cfg_modelo)
+    traza = redactar_resumen(hallazgos, resumen, cfg)
+    assert not traza["usado_ia"] and "CLAVE_IA_INEXISTENTE" in traza["motivo"]

@@ -85,5 +85,13 @@
       "preparacion__exw_rel__grupo": "Familia",
       "preparacion__pais__minimo": 15
     }
+  },
+
+  "ia": {
+    "modelo": "gemini-3.5-flash-lite",
+    "variable_clave": "GEMINI_API_KEY",
+    "temperatura": 0,
+    "tolerancia_cita": 0.01,
+    "max_palabras": 170
   }
 }

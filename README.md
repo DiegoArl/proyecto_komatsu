@@ -26,6 +26,8 @@ flowchart LR
     E --> F[modelos/<br/>pipeline .joblib]
     D --> G[Informe automático<br/>hallazgos priorizados]
     E --> G
+    H[Gemini<br/>redacta el resumen] -.-> G
+    G -.->|verificación de cifras| H
 ```
 
 | Paso | Módulo | Qué hace |
@@ -34,14 +36,14 @@ flowchart LR
 | Integración | `transformaciones.py` | Limpieza, unión con el tipo de cambio (`validate="many_to_one"`), objetivo `es_cara` y verificación de filas y totales |
 | Atributos | `atributos.py` | Atributos de línea, operación, tiempo y tipo de cambio; transformadores propios `ExwRelativo` y `AgruparRaras` |
 | Modelo | `modelado.py` | Partición y validación cruzada por operación, línea base, entrenamiento final y guardado |
-| Hallazgos | `insights.py` | Hallazgos con cifra, comparación y monto en juego, ordenados por prioridad |
+| Hallazgos | `insights.py` | Hallazgos con cifra, comparación y monto en juego, ordenados por prioridad; resumen redactado por IA y verificado |
 
 ## Instalación y ejecución
 
 ### Google Colab (sesión nueva)
 
 1. Abra un cuaderno nuevo en Colab.
-2. Agregue la clave de la API del costeo en **Secretos** (el ícono de llave del panel izquierdo): nombre `KOMATSU_API_KEY`, valor: la clave que viene en el informe ejecutivo. Active el acceso del cuaderno al secreto.
+2. Agregue las dos claves en **Secretos** (el ícono de llave del panel izquierdo): `KOMATSU_API_KEY` y `GEMINI_API_KEY`, con los valores que vienen en el informe ejecutivo. Active el acceso del cuaderno a los secretos.
 3. Ejecute, en este orden:
 
 ```
@@ -53,7 +55,8 @@ flowchart LR
 ```python
 import os
 from google.colab import userdata
-os.environ["KOMATSU_API_KEY"] = userdata.get("KOMATSU_API_KEY")   # los scripts la leen del entorno
+for nombre in ("KOMATSU_API_KEY", "GEMINI_API_KEY"):          # los scripts las leen del entorno
+    os.environ[nombre] = userdata.get(nombre)
 ```
 
 ```
@@ -73,7 +76,7 @@ pip install -r requirements.txt
 copy .env.example .env          (en macOS o Linux: cp .env.example .env)
 ```
 
-Abra `.env` y pegue la clave después de `KOMATSU_API_KEY=`. Luego:
+Abra `.env` y pegue las dos claves después de `KOMATSU_API_KEY=` y `GEMINI_API_KEY=`. Luego:
 
 ```
 python preparar.py --config config.json
@@ -89,20 +92,21 @@ python -m pytest -q
 | `preparar.py` | `--sin-actualizar` | No consulta las API: usa las últimas instantáneas de `datos_api/` |
 | `informe.py` | `--mes` | Periodo a informar, en formato `AAAA-MM`. Los datos del caso son de `2025-04`; otro mes da un error que lista los disponibles |
 | `informe.py` | `--config` | Archivo de configuración (por defecto `config.json`) |
+| `informe.py` | `--sin-ia` | Redacta el resumen con la plantilla, sin llamar a la IA |
 
-**Sin clave o sin conexión** el proceso no se detiene: avisa en el log y sigue con la última instantánea de `datos_api/`, que viene en el repositorio.
+**Sin claves o sin conexión** el proceso no se detiene: avisa en el log, sigue con la última instantánea de `datos_api/` (que viene en el repositorio) y redacta el resumen con la plantilla.
 
 ## Configuración y claves
 
 Todo lo que se puede cambiar sin tocar el código está en `config.json`: direcciones de las API, carpetas, reglas de limpieza, totales de control, umbral, semilla, listas de columnas y la variante del modelo.
 
-La única clave es la de la API del costeo (solo lectura). **No está en el código ni en `config.json`.** Se lee, en este orden, de:
+Hay dos claves: la de la API del costeo (`KOMATSU_API_KEY`, solo lectura) y la de Gemini (`GEMINI_API_KEY`, para el resumen del informe). **Ninguna está en el código ni en `config.json`.** Se leen, en este orden, de:
 
 1. la variable de entorno `KOMATSU_API_KEY`;
 2. el archivo `.env` en la carpeta del proyecto (no se sube al repositorio: está en `.gitignore`; el modelo es `.env.example`);
 3. los secretos de Colab (`google.colab.userdata`), cuando se ejecuta dentro de un cuaderno.
 
-La clave se entrega aparte, en el informe ejecutivo. La API del BCRP no usa clave.
+Las claves se entregan aparte, en el informe ejecutivo. La API del BCRP no usa clave.
 
 ## Qué produce cada script
 
@@ -116,10 +120,11 @@ La clave se entrega aparte, en el informe ejecutivo. La API del BCRP no usa clav
 | | `salida/preparar.log` | Log del proceso con las cifras de control (filas y Σ EXW) |
 | | `modelos/pipeline_komatsu.joblib` | Pipeline completo entrenado (preparación + modelo) |
 | | `modelos/versiones.json`, `modelos/operaciones_prueba.json` | Versiones de las bibliotecas y operaciones reservadas para la prueba |
-| `informe.py` | `salida/informe_AAAA-MM.md` | Informe automático: el mes en cifras, hallazgos priorizados, limitaciones y fuentes |
+| `informe.py` | `salida/informe_AAAA-MM.md` | Informe automático: resumen para gerencia, el mes en cifras, hallazgos priorizados, limitaciones y fuentes |
+| | `salida/ia_AAAA-MM.json` | Traza de la IA: modelo, prompt, respuesta y resultado de la verificación de cifras |
 | | `salida/hallazgos_AAAA-MM.csv` | Hallazgos con cifra, comparación y monto en juego |
 | | `salida/informe.log` | Log del informe |
-| `pytest` | — | 29 pruebas sobre extracción, integración, atributos, modelado e insights (sin conexión) |
+| `pytest` | — | 35 pruebas sobre extracción, integración, atributos, modelado, insights y la verificación de la IA (sin conexión) |
 
 ## Contenido del repositorio
 
@@ -146,4 +151,5 @@ Los datos propios del caso (el costeo de importaciones) se obtienen de la API de
 
 ## Uso de IA
 
-Ver `registro_ia.md`.
+- **Como componente del proceso:** `informe.py` pide a Gemini (Google AI Studio; modelo en `config.json`) el resumen para gerencia. La IA recibe solo cifras ya calculadas y devuelve el texto junto con las cifras que usó; `insights.verificar_redaccion` comprueba cada una contra el cálculo y cada número del texto. Si algo no cuadra, se usa la plantilla. Solo viajan cifras agregadas, ninguna línea del costeo.
+- **Como asistente** en el desarrollo: ver `registro_ia.md`.

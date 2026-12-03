@@ -6,3 +6,4 @@ joblib==1.6.0
 matplotlib==3.10.1
 requests==2.34.2
 pytest==8.3.5
+google-genai==3.7.0

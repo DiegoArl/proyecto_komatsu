@@ -6,6 +6,14 @@
 
 ¿Se puede anticipar, antes de costear, si una línea de repuestos tendrá gastos de importación mayores al 10% de su valor EXW?
 
+## Resumen para gerencia
+
+Durante el mes, Komatsu Perú gestionó 80 operaciones con 1,248 líneas costeadas, alcanzando un valor EXW de 7,988,579 USD y 553,913 USD en gastos de importación. Se define como línea cara aquella cuyos gastos superan el 10 % de su valor EXW. La proporción de líneas caras del mes fue 43 %. El hallazgo principal indica que el aéreo normal es la vía con más líneas caras, registrando una proporción de 49 %, lo que generó 93,337 USD en exceso sobre la meta. Asimismo, los embarques chicos concentran las líneas caras con una proporción de 79 %.
+
+**Recomendación.** La gerencia debe optimizar la consolidación de cargas para evitar los embarques chicos y restringir el uso de la vía aérea normal, reduciendo así el elevado exceso de gastos en la importación de repuestos.
+
+*Redactado por IA (gemini-3.5-flash-lite). Las 9 cifras citadas se verificaron contra los cálculos de `insights.py`.*
+
 ## El mes en cifras
 
 | Indicador | Valor |
