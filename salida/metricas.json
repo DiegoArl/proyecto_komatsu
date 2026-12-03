@@ -1,0 +1,33 @@
+{
+  "generado": "2026-12-03T00:11:14",
+  "variante": "con_operacion",
+  "validacion": {
+    "pliegues": 25,
+    "cv_modelo_media": 0.7166889084842043,
+    "cv_modelo_desv": 0.13515482536164253,
+    "cv_base_media": 0.5690874719248378,
+    "cv_base_desv": 0.030169255756139535,
+    "pliegues_ganados": 22
+  },
+  "prueba": {
+    "exactitud": 0.7328767123287672,
+    "auc": 0.8755928143712575,
+    "base": 0.571917808219178,
+    "lineas": 292,
+    "operaciones": 17
+  },
+  "fuentes": {
+    "costeo": {
+      "url": "https://komatsu.aerion.fyi/v1/costeo",
+      "fecha_consulta": "2026-12-03",
+      "archivo": "costeo_2026-12-03.csv",
+      "filas": 1291
+    },
+    "tipo_cambio": {
+      "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PD04640PD/json/2025-03-17/2025-04-30",
+      "fecha_consulta": "2026-12-03",
+      "archivo": "tipo_cambio_2026-12-03.csv",
+      "filas": 33
+    }
+  }
+}

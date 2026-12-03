@@ -1,0 +1,14 @@
+# Claves: el .env es local; en el repositorio solo va .env.example
+.env
+
+# Material de trabajo, no forma parte de la entrega
+Notas/
+Avance3_Komatsu.ipynb
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/

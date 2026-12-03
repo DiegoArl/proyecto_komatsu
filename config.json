@@ -1,0 +1,89 @@
+{
+  "api_costeo": {
+    "url": "https://komatsu.aerion.fyi/v1",
+    "variable_clave": "KOMATSU_API_KEY",
+    "limite_pagina": 500,
+    "pausa_s": 0.5,
+    "mapa_columnas": {
+      "sociedad": "Sociedad",
+      "moneda": "Moneda",
+      "operacion": "Operación",
+      "familia": "Familia",
+      "proveedor": "Nombre Proveedor",
+      "pais": "País",
+      "tipo_carga": "Tipo de Carga",
+      "via": "Vía",
+      "fecha_costeo": "Fecha de Costeo",
+      "exw": "EXW",
+      "ifro": "Flete Interno Origen  (IFRO)",
+      "ifre": "Flete Internacional (IFRE)",
+      "zoa1": "Derechos Aduaneros (ZOA1)",
+      "zseg": "Seguro Internacional (ZSEG)",
+      "zalm": "Almacenamiento (ZALM)",
+      "zcom": "Comision Agente Aduanas (ZCOM)",
+      "zfin": "Flete Interno Local (ZFIN)",
+      "zexp": "Gastos Gravados (ZEXP)",
+      "via_final": "Via_final",
+      "mes_anio": "Mes-Año"
+    }
+  },
+
+  "bcrp": {
+    "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api",
+    "serie": "PD04640PD",
+    "inicio": "2025-03-17",
+    "fin": "2025-04-30",
+    "dias_previos": 7
+  },
+
+  "carpeta_api": "datos_api",
+  "carpeta_modelos": "modelos",
+  "carpeta_salida": "salida",
+  "archivo_modelo": "pipeline_komatsu.joblib",
+
+  "sociedad": "Komatsu",
+  "tipo_carga": "RE-Repuestos",
+  "exw_minimo": 1.0,
+
+  "control_crudo": {"filas": 1291, "suma_exw": 12379998.74},
+  "control_limpio": {"filas": 1248, "suma_exw": 7988578.79},
+
+  "objetivo": "es_cara",
+  "umbral_cara": 0.10,
+  "columnas_gasto": [
+    "Flete Interno Origen  (IFRO)",
+    "Flete Internacional (IFRE)",
+    "Derechos Aduaneros (ZOA1)",
+    "Seguro Internacional (ZSEG)",
+    "Almacenamiento (ZALM)",
+    "Comision Agente Aduanas (ZCOM)",
+    "Flete Interno Local (ZFIN)",
+    "Gastos Gravados (ZEXP)"
+  ],
+  "columnas_fuga": ["total_gastos", "ratio_gastos"],
+
+  "grupo": "Operación",
+  "semilla": 42,
+  "proporcion_prueba": 0.25,
+  "pliegues": 5,
+  "repeticiones": 5,
+
+  "columnas_previas": ["Operación", "Familia", "Nombre Proveedor", "País", "Vía",
+                       "Fecha de Costeo", "EXW", "tc", "tc_previo"],
+
+  "categoricas": ["Vía", "Familia", "pais_agrupado"],
+  "numericas_linea": ["log_exw", "exw_rel"],
+  "numericas_operacion": ["log_exw_operacion", "log_lineas_operacion", "participacion_linea",
+                          "familias_operacion"],
+  "numericas_tiempo": ["dia_del_mes", "es_cierre_de_mes"],
+  "numericas_externas": ["tc", "tc_var"],
+
+  "modelo": {
+    "variante": "con_operacion",
+    "numericas": ["numericas_linea", "numericas_operacion"],
+    "parametros": {
+      "preparacion__exw_rel__grupo": "Familia",
+      "preparacion__pais__minimo": 15
+    }
+  }
+}

@@ -1,0 +1,6 @@
+prioridad,id,titulo,cifra,comparacion,promedio,monto_usd
+1,via,El aéreo normal es la vía con más líneas caras,0.48674242424242425,0.10695187165775401,0.42948717948717946,93337.45818000998
+2,tamano_embarque,Los embarques chicos concentran las líneas caras,0.7884615384615384,0.14,0.42948717948717946,67829.21327676
+3,tipo_cambio,El sol más débil encareció el gasto en soles,3.7039,3.6459090909090905,,8672.461470435703
+4,lineas_bajo_valor,Los cargos fijos castigan a las líneas de poco valor,0.5480769230769231,0.1762820512820513,0.42948717948717946,4792.35611702
+5,modelo,"El modelo anticipa mejor que decir siempre «no es cara», con incertidumbre",0.7328767123287672,0.571917808219178,,

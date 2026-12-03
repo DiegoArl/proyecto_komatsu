@@ -1,0 +1,18 @@
+2026-12-03 00:11:09  INFO     preparar  Configuración: C:\Users\PC\Documents\Repo\Progra-Final\config.json
+2026-12-03 00:11:09  INFO     preparar  1. Extracción (actualizar=True)
+2026-12-03 00:11:13  INFO     extraccion  API frente a su control: 1291 filas y Σ EXW 12379998.74 cuadran con el control
+2026-12-03 00:11:13  INFO     extraccion  costeo_2026-12-03.csv  consultado en la API del costeo
+2026-12-03 00:11:13  INFO     extraccion  Costeo crudo: 1291 filas y Σ EXW 12379998.74 cuadran con el control
+2026-12-03 00:11:13  INFO     extraccion  tipo_cambio_2026-12-03.csv  consultado en la API del BCRP
+2026-12-03 00:11:13  INFO     preparar  Costeo crudo: 1291 filas, 96 operaciones · tipo de cambio: 33 días (2 sin cotización)
+2026-12-03 00:11:13  INFO     preparar  2. Integración
+2026-12-03 00:11:13  INFO     transformaciones  Integración: 1248 filas y Σ EXW 7988578.79 cuadran con el control; sin duplicados ni faltantes en ['tc', 'tc_previo']
+2026-12-03 00:11:13  INFO     preparar  Dataset integrado: 1248 filas, 80 operaciones, 42.9 % de líneas caras -> salida\dataset_integrado.csv
+2026-12-03 00:11:13  INFO     preparar  3. Partición entrenamiento / prueba por operación
+2026-12-03 00:11:13  INFO     preparar  Entrenamiento: 956 líneas en 63 operaciones · prueba: 292 líneas en 17 operaciones
+2026-12-03 00:11:13  INFO     preparar  4. Validación cruzada agrupada (variante con_operacion)
+2026-12-03 00:11:14  INFO     preparar  Modelo: 0.717 ± 0.135 · línea base: 0.569 ± 0.030 · gana en 22 de 25 pliegues
+2026-12-03 00:11:14  INFO     preparar  5. Prueba: exactitud 0.733 · línea base 0.572 · AUC 0.876
+2026-12-03 00:11:14  INFO     preparar  6. Pipeline guardado en modelos\pipeline_komatsu.joblib
+2026-12-03 00:11:14  INFO     preparar  Métricas guardadas en salida\metricas.json
+2026-12-03 00:11:14  INFO     preparar  Proceso terminado sin errores

@@ -1,0 +1,14 @@
+{
+  "costeo": {
+    "url": "https://komatsu.aerion.fyi/v1/costeo",
+    "fecha_consulta": "2026-12-03",
+    "archivo": "costeo_2026-12-03.csv",
+    "filas": 1291
+  },
+  "tipo_cambio": {
+    "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PD04640PD/json/2025-03-17/2025-04-30",
+    "fecha_consulta": "2026-12-03",
+    "archivo": "tipo_cambio_2026-12-03.csv",
+    "filas": 33
+  }
+}

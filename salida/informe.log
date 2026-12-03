@@ -1,0 +1,9 @@
+2026-12-03 00:11:15  INFO     informe  Entradas: salida\dataset_integrado.csv (1248 filas), salida\metricas.json, datos_api\tipo_cambio_2026-12-03.csv
+2026-12-03 00:11:15  INFO     informe  Mes 2025-04: 1248 líneas, 80 operaciones, 42.9 % caras
+2026-12-03 00:11:15  INFO     informe  Hallazgo 1 (via): cifra 0.487 frente a 0.107 · en juego 93,337 USD
+2026-12-03 00:11:15  INFO     informe  Hallazgo 2 (tamano_embarque): cifra 0.788 frente a 0.140 · en juego 67,829 USD
+2026-12-03 00:11:15  INFO     informe  Hallazgo 3 (tipo_cambio): cifra 3.704 frente a 3.646 · en juego 8,672 USD
+2026-12-03 00:11:15  INFO     informe  Hallazgo 4 (lineas_bajo_valor): cifra 0.548 frente a 0.176 · en juego 4,792 USD
+2026-12-03 00:11:15  INFO     informe  Hallazgo 5 (modelo): cifra 0.733 frente a 0.572 · en juego —
+2026-12-03 00:11:15  INFO     informe  Informe: salida\informe_2025-04.md · tabla de hallazgos: salida\hallazgos_2025-04.csv
+2026-12-03 00:11:15  INFO     informe  Informe terminado sin errores

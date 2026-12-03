@@ -1,0 +1,8 @@
+# Versiones con las que se ejecutó la entrega (Python 3.11)
+pandas==2.2.3
+numpy==2.2.6
+scikit-learn==1.6.1
+joblib==1.6.0
+matplotlib==3.10.1
+requests==2.34.2
+pytest==8.3.5
