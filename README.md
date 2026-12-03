@@ -30,13 +30,14 @@ flowchart LR
     G -.->|verificación de cifras| H
 ```
 
-| Paso | Módulo | Qué hace |
-|---|---|---|
-| Extracción | `extraccion.py` | Consulta las dos API, valida contra el total de control y guarda una instantánea fechada. Si una API no responde, usa la última instantánea |
-| Integración | `transformaciones.py` | Limpieza, unión con el tipo de cambio (`validate="many_to_one"`), objetivo `es_cara` y verificación de filas y totales |
-| Atributos | `atributos.py` | Atributos de línea, operación, tiempo y tipo de cambio; transformadores propios `ExwRelativo` y `AgruparRaras` |
-| Modelo | `modelado.py` | Partición y validación cruzada por operación, línea base, entrenamiento final y guardado |
-| Hallazgos | `insights.py` | Hallazgos con cifra, comparación y monto en juego, ordenados por prioridad; resumen redactado por IA y verificado |
+
+| Paso         | Módulo               | Qué hace                                                                                                                                      |
+| -------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Extracción  | `extraccion.py`       | Consulta las dos API, valida contra el total de control y guarda una instantánea fechada. Si una API no responde, usa la última instantánea |
+| Integración | `transformaciones.py` | Limpieza, unión con el tipo de cambio (`validate="many_to_one"`), objetivo `es_cara` y verificación de filas y totales                       |
+| Atributos    | `atributos.py`        | Atributos de línea, operación, tiempo y tipo de cambio; transformadores propios `ExwRelativo` y `AgruparRaras`                               |
+| Modelo       | `modelado.py`         | Partición y validación cruzada por operación, línea base, entrenamiento final y guardado                                                   |
+| Hallazgos    | `insights.py`         | Hallazgos con cifra, comparación y monto en juego, ordenados por prioridad; resumen redactado por IA y verificado                             |
 
 ## Instalación y ejecución
 
@@ -86,13 +87,14 @@ python -m pytest -q
 
 ### Parámetros
 
-| Script | Parámetro | Descripción |
-|---|---|---|
-| `preparar.py` | `--config` | Archivo de configuración (por defecto `config.json`) |
-| `preparar.py` | `--sin-actualizar` | No consulta las API: usa las últimas instantáneas de `datos_api/` |
-| `informe.py` | `--mes` | Periodo a informar, en formato `AAAA-MM`. Los datos del caso son de `2025-04`; otro mes da un error que lista los disponibles |
-| `informe.py` | `--config` | Archivo de configuración (por defecto `config.json`) |
-| `informe.py` | `--sin-ia` | Redacta el resumen con la plantilla, sin llamar a la IA |
+
+| Script        | Parámetro         | Descripción                                                                                                                  |
+| --------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `preparar.py` | `--config`         | Archivo de configuración (por defecto `config.json`)                                                                         |
+| `preparar.py` | `--sin-actualizar` | No consulta las API: usa las últimas instantáneas de `datos_api/`                                                           |
+| `informe.py`  | `--mes`            | Periodo a informar, en formato `AAAA-MM`. Los datos del caso son de `2025-04`; otro mes da un error que lista los disponibles |
+| `informe.py`  | `--config`         | Archivo de configuración (por defecto `config.json`)                                                                         |
+| `informe.py`  | `--sin-ia`         | Redacta el resumen con la plantilla, sin llamar a la IA                                                                       |
 
 **Sin claves o sin conexión** el proceso no se detiene: avisa en el log, sigue con la última instantánea de `datos_api/` (que viene en el repositorio) y redacta el resumen con la plantilla.
 
@@ -110,43 +112,46 @@ Las claves se entregan aparte, en el informe ejecutivo. La API del BCRP no usa c
 
 ## Qué produce cada script
 
-| Script | Salida | Contenido |
-|---|---|---|
-| `preparar.py` | `datos_api/costeo_AAAA-MM-DD.csv` | Instantánea del costeo, con la fecha de consulta |
-| | `datos_api/tipo_cambio_AAAA-MM-DD.csv` | Instantánea del tipo de cambio, con la fecha de consulta |
-| | `datos_api/fuentes.json` | Dirección, fecha de consulta, archivo y filas de cada instantánea |
-| | `salida/dataset_integrado.csv` | Tabla integrada y verificada (1 248 líneas, 80 operaciones) |
-| | `salida/metricas.json` | Validación cruzada, línea base y resultado en la prueba |
-| | `salida/preparar.log` | Log del proceso con las cifras de control (filas y Σ EXW) |
-| | `modelos/pipeline_komatsu.joblib` | Pipeline completo entrenado (preparación + modelo) |
-| | `modelos/versiones.json`, `modelos/operaciones_prueba.json` | Versiones de las bibliotecas y operaciones reservadas para la prueba |
-| `informe.py` | `salida/informe_AAAA-MM.md` | Informe automático: resumen para gerencia, el mes en cifras, hallazgos priorizados, limitaciones y fuentes |
-| | `salida/ia_AAAA-MM.json` | Traza de la IA: modelo, prompt, respuesta y resultado de la verificación de cifras |
-| | `salida/hallazgos_AAAA-MM.csv` | Hallazgos con cifra, comparación y monto en juego |
-| | `salida/informe.log` | Log del informe |
-| `pytest` | — | 35 pruebas sobre extracción, integración, atributos, modelado, insights y la verificación de la IA (sin conexión) |
+
+| Script        | Salida                                                      | Contenido                                                                                                             |
+| --------------- | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `preparar.py` | `datos_api/costeo_AAAA-MM-DD.csv`                           | Instantánea del costeo, con la fecha de consulta                                                                     |
+|               | `datos_api/tipo_cambio_AAAA-MM-DD.csv`                      | Instantánea del tipo de cambio, con la fecha de consulta                                                             |
+|               | `datos_api/fuentes.json`                                    | Dirección, fecha de consulta, archivo y filas de cada instantánea                                                   |
+|               | `salida/dataset_integrado.csv`                              | Tabla integrada y verificada (1 248 líneas, 80 operaciones)                                                          |
+|               | `salida/metricas.json`                                      | Validación cruzada, línea base y resultado en la prueba                                                             |
+|               | `salida/preparar.log`                                       | Log del proceso con las cifras de control (filas y Σ EXW)                                                            |
+|               | `modelos/pipeline_komatsu.joblib`                           | Pipeline completo entrenado (preparación + modelo)                                                                   |
+|               | `modelos/versiones.json`, `modelos/operaciones_prueba.json` | Versiones de las bibliotecas y operaciones reservadas para la prueba                                                  |
+| `informe.py`  | `salida/informe_AAAA-MM.md`                                 | Informe automático: resumen para gerencia, el mes en cifras, hallazgos priorizados, limitaciones y fuentes           |
+|               | `salida/ia_AAAA-MM.json`                                    | Traza de la IA: modelo, prompt, respuesta y resultado de la verificación de cifras                                   |
+|               | `salida/hallazgos_AAAA-MM.csv`                              | Hallazgos con cifra, comparación y monto en juego                                                                    |
+|               | `salida/informe.log`                                        | Log del informe                                                                                                       |
+| `pytest`      | —                                                          | 35 pruebas sobre extracción, integración, atributos, modelado, insights y la verificación de la IA (sin conexión) |
 
 ## Contenido del repositorio
 
-| Archivo o carpeta | Contenido |
-|---|---|
-| `informe.ipynb` | Notebook de informe: importa los módulos y explica el caso, las decisiones y los resultados con gráficos |
-| `preparar.py`, `informe.py` | Scripts del proceso |
-| `extraccion.py`, `transformaciones.py`, `atributos.py`, `modelado.py`, `insights.py` | Módulos |
-| `config.json` | Configuración (sin claves) |
-| `tests/` | Pruebas con pytest |
-| `datos_api/` | Instantáneas fechadas de las dos API |
-| `modelos/`, `salida/` | Pipeline guardado; dataset integrado, métricas, informe y logs |
-| `registro_ia.md` | Registro de uso de IA |
-| `docs/` | Informe ejecutivo y diapositivas (PDF) |
+
+| Archivo o carpeta                                                                    | Contenido                                                                                                  |
+| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `informe.ipynb`                                                                      | Notebook de informe: importa los módulos y explica el caso, las decisiones y los resultados con gráficos |
+| `preparar.py`, `informe.py`                                                          | Scripts del proceso                                                                                        |
+| `extraccion.py`, `transformaciones.py`, `atributos.py`, `modelado.py`, `insights.py` | Módulos                                                                                                   |
+| `config.json`                                                                        | Configuración (sin claves)                                                                                |
+| `tests/`                                                                             | Pruebas con pytest                                                                                         |
+| `datos_api/`                                                                         | Instantáneas fechadas de las dos API                                                                      |
+| `modelos/`, `salida/`                                                                | Pipeline guardado; dataset integrado, métricas, informe y logs                                            |
+| `registro_ia.md`                                                                     | Registro de uso de IA                                                                                      |
+| `docs/`                                                                              | Informe ejecutivo y diapositivas (PDF)                                                                     |
 
 Los datos propios del caso (el costeo de importaciones) se obtienen de la API del costeo, por eso no hay una carpeta `datos/`: sus instantáneas están en `datos_api/`.
 
 ## Fuentes
 
-| Fuente | Dirección | Fecha de consulta | Condiciones de uso |
-|---|---|---|---|
-| Costeo de importaciones Komatsu, repuestos, abril 2025 (API) | https://komatsu.aerion.fyi/v1/costeo · control: `/v1/costeo/control` | La de cada ejecución, en `datos_api/fuentes.json` (última: 2026-12-03) | Datos del caso, de uso académico. Clave de solo lectura |
+
+| Fuente                                                                           | Dirección                                                                                    | Fecha de consulta                                                        | Condiciones de uso                                                        |
+| ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Costeo de importaciones Komatsu, repuestos, abril 2025 (API)                     | https://komatsu.aerion.fyi/v1/costeo · control: `/v1/costeo/control`                         | La de cada ejecución, en `datos_api/fuentes.json` (última: 2026-12-03) | Datos del caso, de uso académico. Clave de solo lectura                  |
 | BCRP, serie `PD04640PD`: tipo de cambio venta, sistema bancario SBS (S/ por US$) | https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PD04640PD/json/2025-03-17/2025-04-30 | La de cada ejecución, en `datos_api/fuentes.json` (última: 2026-12-03) | Datos públicos del Banco Central de Reserva del Perú; se cita la fuente |
 
 ## Uso de IA
