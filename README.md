@@ -68,7 +68,7 @@ for nombre in ("KOMATSU_API_KEY", "GEMINI_API_KEY"):          # los scripts las 
 
 Si `pip` avisa que hay que reiniciar la sesión (cambia la versión de numpy o pandas), reiníciela y continúe desde `%cd`.
 
-4. Para el notebook: abra `informe.ipynb` desde la carpeta del repositorio y use *Entorno de ejecución → Reiniciar sesión y ejecutar todo*.
+4. Para el notebook: abra [`informe_colab.ipynb` en Colab](https://colab.research.google.com/github/DiegoArl/proyecto_komatsu/blob/main/informe_colab.ipynb), cargue los mismos dos Secretos y use *Entorno de ejecución → Ejecutar todo*. El cuaderno descarga el repositorio e instala `requirements.txt` por su cuenta; si se reinicia la sesión por las versiones, vuelva a usar *Ejecutar todo*.
 
 ### En una computadora (Python 3.11)
 
@@ -134,7 +134,7 @@ Las claves se entregan aparte, en el informe ejecutivo. La API del BCRP no usa c
 
 | Archivo o carpeta                                                                    | Contenido                                                                                                  |
 | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `informe.ipynb`                                                                      | Notebook de informe: importa los módulos y explica el caso, las decisiones y los resultados con gráficos |
+| `informe_colab.ipynb`                                                                | Notebook de informe: importa los módulos y explica el caso, las decisiones y los resultados con gráficos |
 | `preparar.py`, `informe.py`                                                          | Scripts del proceso                                                                                        |
 | `extraccion.py`, `transformaciones.py`, `atributos.py`, `modelado.py`, `insights.py` | Módulos                                                                                                   |
 | `config.json`                                                                        | Configuración (sin claves)                                                                                |
